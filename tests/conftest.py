@@ -13,7 +13,6 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 
 @pytest.fixture(scope="module")
 def client():
-    # Создаем таблицы перед тестами
     Base.metadata.create_all(bind=engine)
 
     def override_get_db():
@@ -27,5 +26,4 @@ def client():
     with TestClient(app) as c:
         yield c
 
-    # Удаляем таблицы после тестов
     Base.metadata.drop_all(bind=engine)
